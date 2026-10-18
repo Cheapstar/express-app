@@ -1,0 +1,18 @@
+name: express-the-app
+
+services:
+  app:
+    image: prasanggg/express-app:latest
+    ports:
+      - 8080:8080
+  watchtower:
+    image: nickfedor/watchtower
+    container_name: watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      - WATCHTOWER_SCHEDULE="*/2 * * * * *"
+    
