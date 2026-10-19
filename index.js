@@ -6,7 +6,7 @@ app.get('/', (req, res) => {
 })
 
 app.get("/version",(req,res)=>{
-  res.send("2")
+  res.send("3")
 })
 
 const PORT = 8080
